@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+  <defs>
+    <style>
+      .bg{fill:#fbfbf8}.title{font:700 42px Arial,sans-serif;fill:#141414}.sub{font:400 20px Arial,sans-serif;fill:#555}
+      .stage{fill:#fff;stroke:#202020;stroke-width:2;rx:12}.prompt{fill:#eef6ff;stroke:#2d5f8b;stroke-width:2;rx:10}
+      .json{fill:#f5edff;stroke:#7047a8;stroke-width:2;rx:10}.prose{fill:#edf9ee;stroke:#2c7a3f;stroke-width:2;rx:10}
+      .label{font:700 24px Arial,sans-serif;fill:#111}.small{font:400 16px Arial,sans-serif;fill:#222}.muted{font:400 14px Arial,sans-serif;fill:#666}
+      .arrow{stroke:#333;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="1040"/>
+  <text x="70" y="80" class="title">Agent Prompt Flow</text>
+  <text x="70" y="115" class="sub">How structured outputs and prose prompts pass through the chapter pipeline</text>
+
+  <rect x="70" y="175" width="300" height="155" class="prompt"/>
+  <text x="100" y="220" class="label">Context Builders</text>
+  <text x="100" y="255" class="small">buildUniverseContext()</text>
+  <text x="100" y="282" class="small">buildMemoryContext()</text>
+  <text x="100" y="309" class="small">buildCharacterContext()</text>
+
+  <rect x="465" y="175" width="300" height="155" class="json"/>
+  <text x="495" y="220" class="label">Director JSON</text>
+  <text x="495" y="255" class="small">narrativePressure</text>
+  <text x="495" y="282" class="small">cooldowns, bans</text>
+  <text x="495" y="309" class="small">densityTarget</text>
+
+  <rect x="860" y="175" width="300" height="155" class="json"/>
+  <text x="890" y="220" class="label">Weaver JSON</text>
+  <text x="890" y="255" class="small">chapterTitle</text>
+  <text x="890" y="282" class="small">scenes / beats</text>
+  <text x="890" y="309" class="small">summary + endHook</text>
+
+  <rect x="1255" y="175" width="300" height="155" class="prose"/>
+  <text x="1285" y="220" class="label">Bard Prose</text>
+  <text x="1285" y="255" class="small">continuous narrative</text>
+  <text x="1285" y="282" class="small">no JSON, no labels</text>
+  <text x="1285" y="309" class="small">quality gate expands</text>
+
+  <path class="arrow" d="M370 252 H465"/>
+  <path class="arrow" d="M765 252 H860"/>
+  <path class="arrow" d="M1160 252 H1255"/>
+
+  <rect x="180" y="470" width="330" height="155" class="stage"/>
+  <text x="210" y="515" class="label">Lector Audit</text>
+  <text x="210" y="550" class="small">replacements</text>
+  <text x="210" y="577" class="small">overuse flags</text>
+  <text x="210" y="604" class="small">passive protagonist</text>
+
+  <rect x="630" y="470" width="330" height="155" class="stage"/>
+  <text x="660" y="515" class="label">Chronicler JSON</text>
+  <text x="660" y="550" class="small">summary</text>
+  <text x="660" y="577" class="small">character updates</text>
+  <text x="660" y="604" class="small">codex + recent events</text>
+
+  <rect x="1080" y="470" width="330" height="155" class="stage"/>
+  <text x="1110" y="515" class="label">Memory Side Effects</text>
+  <text x="1110" y="550" class="small">narrativeMemory</text>
+  <text x="1110" y="577" class="small">lore graph hydration</text>
+  <text x="1110" y="604" class="small">faction pressures</text>
+
+  <path class="arrow" d="M1405 330 C1405 430 345 390 345 470"/>
+  <path class="arrow" d="M510 548 H630"/>
+  <path class="arrow" d="M960 548 H1080"/>
+
+  <rect x="250" y="785" width="1100" height="110" fill="#fff4df" stroke="#9a6a10" stroke-width="2" rx="12"/>
+  <text x="290" y="830" class="label">Feedback Loop</text>
+  <text x="290" y="865" class="small">Lector flags and Chronicler facts become the next chapter's Director context, memory hints, Graph-RAG candidates, and environmental pressures.</text>
+  <path class="arrow" d="M1245 625 C1245 750 250 720 250 785"/>
+  <path class="arrow" d="M250 840 C90 780 70 390 220 330"/>
+</svg>

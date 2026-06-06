@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <style>
+      .bg{fill:#faf9f4}.title{font:700 42px Arial,sans-serif;fill:#141414}.sub{font:400 20px Arial,sans-serif;fill:#555}
+      .box{fill:#fff;stroke:#222;stroke-width:2;rx:12}.lex{fill:#eef6ff;stroke:#2d5f8b}.graph{fill:#f5edff;stroke:#7047a8}.rank{fill:#fff4df;stroke:#9a6a10}.out{fill:#edf9ee;stroke:#2c7a3f}
+      .label{font:700 23px Arial,sans-serif;fill:#111}.small{font:400 16px Arial,sans-serif;fill:#222}.score{font:700 18px Arial,sans-serif;fill:#333}
+      .arrow{stroke:#333;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.node{fill:#fff;stroke:#333;stroke-width:2}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <text x="70" y="80" class="title">Hybrid Graph-RAG Retrieval</text>
+  <text x="70" y="115" class="sub">How old evidence becomes a small, auditable memory package for the next scene</text>
+
+  <rect x="80" y="190" width="310" height="150" class="box"/>
+  <text x="110" y="235" class="label">Query Context</text>
+  <text x="110" y="270" class="small">current chapter / scene</text>
+  <text x="110" y="297" class="small">Director objective</text>
+  <text x="110" y="324" class="small">present entities + tone</text>
+
+  <rect x="500" y="160" width="300" height="125" class="lex"/>
+  <text x="530" y="205" class="label">Aho-Corasick</text>
+  <text x="530" y="240" class="small">fast entity detection</text>
+  <text x="530" y="267" class="small">aliases and canonical IDs</text>
+
+  <rect x="500" y="345" width="300" height="125" class="graph"/>
+  <text x="530" y="390" class="label">Lore Graph</text>
+  <text x="530" y="425" class="small">adjacent nodes</text>
+  <text x="530" y="452" class="small">relationship distance</text>
+
+  <rect x="500" y="530" width="300" height="125" class="box"/>
+  <text x="530" y="575" class="label">Memory Records</text>
+  <text x="530" y="610" class="small">chapter summaries</text>
+  <text x="530" y="637" class="small">codex facts, events, pressure</text>
+
+  <path class="arrow" d="M390 265 C445 265 445 222 500 222"/>
+  <path class="arrow" d="M390 265 C445 265 445 407 500 407"/>
+  <path class="arrow" d="M390 265 C445 265 445 592 500 592"/>
+
+  <rect x="900" y="260" width="350" height="245" class="rank"/>
+  <text x="930" y="305" class="label">Reranker</text>
+  <text x="930" y="350" class="score">finalScore =</text>
+  <text x="950" y="385" class="small">semantic + graph + recency</text>
+  <text x="950" y="412" class="small">+ importance + lexicalBoost</text>
+  <text x="930" y="455" class="small">Reject obsolete facts.</text>
+  <text x="930" y="482" class="small">Keep recovery reason and risk.</text>
+
+  <path class="arrow" d="M800 222 C850 222 850 330 900 330"/>
+  <path class="arrow" d="M800 407 H900"/>
+  <path class="arrow" d="M800 592 C850 592 850 470 900 470"/>
+
+  <rect x="1330" y="245" width="250" height="290" class="out"/>
+  <text x="1360" y="290" class="label">RelevantMemory[]</text>
+  <text x="1360" y="335" class="small">text segment</text>
+  <text x="1360" y="362" class="small">source chapter</text>
+  <text x="1360" y="389" class="small">linked entities</text>
+  <text x="1360" y="416" class="small">scores</text>
+  <text x="1360" y="443" class="small">recovery reason</text>
+  <text x="1360" y="470" class="small">contradiction risk</text>
+  <path class="arrow" d="M1250 382 H1330"/>
+
+  <circle cx="260" cy="760" r="46" class="node"/><text x="240" y="767" class="score">C</text>
+  <circle cx="390" cy="710" r="46" class="node"/><text x="373" y="717" class="score">F</text>
+  <circle cx="520" cy="760" r="46" class="node"/><text x="503" y="767" class="score">S</text>
+  <circle cx="390" cy="840" r="46" class="node"/><text x="373" y="847" class="score">E</text>
+  <path d="M302 744 L348 726 M432 726 L478 744 M390 756 V794" stroke="#333" stroke-width="2"/>
+  <text x="610" y="730" class="label">Example topology</text>
+  <text x="610" y="765" class="small">C = character, F = faction, S = secret, E = event.</text>
+  <text x="610" y="792" class="small">When C appears in the scene, adjacent facts gain priority.</text>
+</svg>

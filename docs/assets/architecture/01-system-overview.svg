@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <style>
+      .bg{fill:#f7f7f2}.title{font:700 42px Arial,sans-serif;fill:#161616}.subtitle{font:400 20px Arial,sans-serif;fill:#555}
+      .box{fill:#fff;stroke:#222;stroke-width:2;rx:10}.agent{fill:#eef6ff;stroke:#2d5f8b}.memory{fill:#fff4df;stroke:#9a6a10}
+      .engine{fill:#edf9ee;stroke:#2c7a3f}.llm{fill:#f5edff;stroke:#7047a8}.small{font:400 17px Arial,sans-serif;fill:#222}
+      .label{font:700 22px Arial,sans-serif;fill:#111}.muted{font:400 15px Arial,sans-serif;fill:#666}.arrow{stroke:#333;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <text x="70" y="80" class="title">Mythos Engine Architecture</text>
+  <text x="70" y="115" class="subtitle">Multi-agent narrative generation with layered memory, Graph-RAG, and world-state simulation</text>
+
+  <rect x="70" y="175" width="250" height="150" class="box"/>
+  <text x="95" y="220" class="label">React UI</text>
+  <text x="95" y="255" class="small">ChaptersView</text>
+  <text x="95" y="282" class="small">Dashboard</text>
+  <text x="95" y="309" class="small">CodexView</text>
+
+  <rect x="400" y="175" width="290" height="150" class="box"/>
+  <text x="425" y="220" class="label">Universe State</text>
+  <text x="425" y="255" class="small">UniverseContext.tsx</text>
+  <text x="425" y="282" class="small">Universe object</text>
+  <text x="425" y="309" class="small">syncUniverseCanon()</text>
+
+  <rect x="770" y="175" width="330" height="150" class="box"/>
+  <text x="795" y="220" class="label">Pipeline</text>
+  <text x="795" y="255" class="small">chapterPipeline.ts</text>
+  <text x="795" y="282" class="small">generateChapterWithAgents()</text>
+  <text x="795" y="309" class="small">generateChapterThreePass()</text>
+
+  <rect x="1180" y="175" width="310" height="150" class="llm"/>
+  <text x="1205" y="220" class="label">LLM Router</text>
+  <text x="1205" y="255" class="small">llm.ts</text>
+  <text x="1205" y="282" class="small">OpenRouter / Cerebras</text>
+  <text x="1205" y="309" class="small">Gemini / Groq / fallback</text>
+
+  <path class="arrow" d="M320 250 H400"/>
+  <path class="arrow" d="M690 250 H770"/>
+  <path class="arrow" d="M1100 250 H1180"/>
+
+  <rect x="120" y="455" width="220" height="110" class="agent"/>
+  <text x="155" y="500" class="label">Director</text>
+  <text x="145" y="530" class="muted">pressure, cooldowns</text>
+
+  <rect x="390" y="455" width="220" height="110" class="agent"/>
+  <text x="435" y="500" class="label">Weaver</text>
+  <text x="420" y="530" class="muted">causal beat plan</text>
+
+  <rect x="660" y="455" width="220" height="110" class="agent"/>
+  <text x="710" y="500" class="label">Bard</text>
+  <text x="690" y="530" class="muted">continuous prose</text>
+
+  <rect x="930" y="455" width="220" height="110" class="agent"/>
+  <text x="980" y="500" class="label">Lector</text>
+  <text x="955" y="530" class="muted">audit and repairs</text>
+
+  <rect x="1200" y="455" width="220" height="110" class="agent"/>
+  <text x="1238" y="500" class="label">Chronicler</text>
+  <text x="1225" y="530" class="muted">facts and memory</text>
+
+  <path class="arrow" d="M340 510 H390"/>
+  <path class="arrow" d="M610 510 H660"/>
+  <path class="arrow" d="M880 510 H930"/>
+  <path class="arrow" d="M1150 510 H1200"/>
+  <path class="arrow" d="M935 325 C935 380 230 370 230 455"/>
+
+  <rect x="160" y="705" width="360" height="145" class="memory"/>
+  <text x="190" y="750" class="label">Layered Narrative Memory</text>
+  <text x="190" y="785" class="small">global summary, recent events</text>
+  <text x="190" y="812" class="small">character states, open loops</text>
+  <text x="190" y="839" class="small">Graph-RAG memories</text>
+
+  <rect x="600" y="705" width="360" height="145" class="memory"/>
+  <text x="630" y="750" class="label">Lore Graph + Aho-Corasick</text>
+  <text x="630" y="785" class="small">entities, aliases, relations</text>
+  <text x="630" y="812" class="small">fast lexical triggers</text>
+  <text x="630" y="839" class="small">graph distance scoring</text>
+
+  <rect x="1040" y="705" width="360" height="145" class="engine"/>
+  <text x="1070" y="750" class="label">Faction State Engine</text>
+  <text x="1070" y="785" class="small">world events mutate factions</text>
+  <text x="1070" y="812" class="small">power, resources, influence</text>
+  <text x="1070" y="839" class="small">environmental pressures</text>
+
+  <path class="arrow" d="M1310 565 C1310 640 1220 640 1220 705"/>
+  <path class="arrow" d="M520 775 H600"/>
+  <path class="arrow" d="M960 775 H1040"/>
+  <path class="arrow" d="M780 705 C780 640 770 615 770 565"/>
+  <path class="arrow" d="M1220 705 C1220 635 1040 615 1040 565"/>
+</svg>

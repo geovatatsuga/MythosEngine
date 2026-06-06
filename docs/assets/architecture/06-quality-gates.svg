@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <style>
+      .bg{fill:#fbfaf6}.title{font:700 42px Arial,sans-serif;fill:#141414}.sub{font:400 20px Arial,sans-serif;fill:#555}
+      .box{fill:#fff;stroke:#222;stroke-width:2;rx:12}.warn{fill:#fff4df;stroke:#9a6a10}.ok{fill:#edf9ee;stroke:#2c7a3f}.err{fill:#ffecec;stroke:#b53636}.model{fill:#eef6ff;stroke:#2d5f8b}
+      .label{font:700 24px Arial,sans-serif;fill:#111}.small{font:400 16px Arial,sans-serif;fill:#222}
+      .arrow{stroke:#333;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <text x="70" y="80" class="title">Bard Quality Gates</text>
+  <text x="70" y="115" class="sub">How the pipeline avoids accepting short or malformed chapter sketches as final chapters</text>
+
+  <rect x="90" y="215" width="270" height="150" class="model"/>
+  <text x="120" y="260" class="label">Bard Call</text>
+  <text x="120" y="295" class="small">prompt package</text>
+  <text x="120" y="322" class="small">provider routing</text>
+  <text x="120" y="349" class="small">long timeout</text>
+
+  <rect x="480" y="215" width="280" height="150" class="warn"/>
+  <text x="510" y="260" class="label">Clean Output</text>
+  <text x="510" y="295" class="small">strip prefixes</text>
+  <text x="510" y="322" class="small">language cleanup</text>
+  <text x="510" y="349" class="small">truncate loops</text>
+
+  <rect x="880" y="215" width="280" height="150" class="warn"/>
+  <text x="910" y="260" class="label">Length Gate</text>
+  <text x="910" y="295" class="small">hard minimum</text>
+  <text x="910" y="322" class="small">target characters</text>
+  <text x="910" y="349" class="small">scene count based</text>
+
+  <rect x="1280" y="215" width="270" height="150" class="ok"/>
+  <text x="1310" y="260" class="label">Accepted Prose</text>
+  <text x="1310" y="295" class="small">full chapter</text>
+  <text x="1310" y="322" class="small">then Lector</text>
+  <text x="1310" y="349" class="small">then Chronicler</text>
+
+  <path class="arrow" d="M360 290 H480"/>
+  <path class="arrow" d="M760 290 H880"/>
+  <path class="arrow" d="M1160 290 H1280"/>
+
+  <rect x="480" y="570" width="310" height="165" class="err"/>
+  <text x="510" y="620" class="label">Too Short?</text>
+  <text x="510" y="655" class="small">rewrite full chapter</text>
+  <text x="510" y="682" class="small">cover every beat</text>
+  <text x="510" y="709" class="small">same plot, more scene</text>
+
+  <rect x="900" y="570" width="310" height="165" class="err"/>
+  <text x="930" y="620" class="label">Still Short?</text>
+  <text x="930" y="655" class="small">wait between retries</text>
+  <text x="930" y="682" class="small">try another provider</text>
+  <text x="930" y="709" class="small">expand retry output</text>
+
+  <path class="arrow" d="M1020 365 C1020 500 635 500 635 570"/>
+  <path class="arrow" d="M790 650 H900"/>
+  <path class="arrow" d="M1210 650 C1430 650 1430 390 1415 365"/>
+
+  <rect x="120" y="810" width="1280" height="90" class="box"/>
+  <text x="150" y="850" class="label">Failure is surfaced, not hidden</text>
+  <text x="150" y="878" class="small">If all expansion/retry attempts remain below the hard minimum, the Bard emits a Quality Gate error in the agent output panel.</text>
+</svg>
